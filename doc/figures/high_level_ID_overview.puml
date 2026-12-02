@@ -11,6 +11,9 @@ allow_mixing
 
 component "QKD Node A" as qkd_node_big{
     rectangle "SDN Agent" as sdn_agent <<sdna>>
+    note top<<sdna>>SDN_AGENT_COLOR
+    node_id
+    end note
 
     rectangle "App" as app_src <<app>>
     note right<<app>>APP_COLOR
@@ -75,6 +78,7 @@ legend
 
 | **ID** | **Explanation** |
 | <APP_COLOR><color:white>**application_id** | ID to identify an application. Multiple applications can be on a node.|
+| <SDN_AGENT_COLOR><color:white>**node_id** | ID to identify a QKD node.|
 | <KMS_COLOR><color:white>**kms_id** | ID to identify a KMS instance.|
 | **device_id** | ID to identify a QKD module.|
 | <#CornflowerBlue><color:white>**link_id** | ID to identify a link. |
