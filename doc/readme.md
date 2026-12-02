@@ -24,6 +24,8 @@ QUICKS Specification details<!-- omit in toc -->
     - [3.4.4. link\_id](#344-link_id)
     - [3.4.5. key\_stream\_id](#345-key_stream_id)
     - [3.4.6. key\_id](#346-key_id)
+    - [3.4.7. node\_id](#347-node_id)
+  - [3.5. mTLS and security](#35-mtls-and-security)
 
 # 1. Introduction
 
@@ -203,3 +205,15 @@ The `key_stream_id`, also referred to as `ks_id` references the relay path used 
 ### 3.4.6. key_id
 
 The `key_id` is not used in this specification, but refers to a single key value.
+
+### 3.4.7. node_id
+
+The `node_id` identifies a QKD node. It is the ID of the SDN Agent of that node, which uses it towards the KMS (see [3.5. mTLS and security](#35-mtls-and-security)) and towards the SDN Controller.
+
+## 3.5. mTLS and security
+
+Both directions of this interface (KMS to SDN Agent and SDN Agent to KMS) are secured with mutual TLS (mTLS), so client and server authenticate each other with X.509 certificates. The following requirements apply:
+
+- **Protocol version:** TLS 1.3 ([`RFC 8446`](https://datatracker.ietf.org/doc/html/rfc8446)) or newer must be used. Older versions must not be negotiated.
+- **Key exchange:** a hybrid post-quantum/classical key exchange should be used, for example the TLS named group `X25519MLKEM768` (see [`draft-ietf-tls-ecdhe-mlkem`](https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/)).
+- **Identity in the certificate:** each party presents its ID in its certificate, either in the subject Common Name (`CN`) or in the subject User ID (`UID`, OID `0.9.2342.19200300.100.1.1`) attribute. For the KMS this is its `kms_id` (see [3.4.2. kms_id](#342-kms_id)), for the SDN Agent this is the `node_id` of its QKD node (see [3.4.7. node_id](#347-node_id)). The peer must verify that the presented ID matches the one it expects for this connection.
