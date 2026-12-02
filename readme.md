@@ -101,7 +101,7 @@ Any other branch can be viewed by adapting the URL, provided it triggered the co
 
 ## 3.3. Security
 
-The SDN Agent and KMS are supposed to be deployed in the same security perimeter, also referred to as trusted node. Attacks on the API should therefore be prevented by the perimeter security mechanisms. However, as the technical implementation hurdles are very low, TLS 1.3 is required for this interface.
+The SDN Agent and KMS are supposed to be deployed in the same security perimeter, also referred to as trusted node. Attacks on the API should therefore be prevented by the perimeter security mechanisms. However, as the technical implementation hurdles are very low, mutually authenticated TLS 1.3 (mTLS) is required for this interface. The detailed requirements are given in [3.5. mTLS and security](doc/readme.md#35-mtls-and-security).
 
 ## 3.4. ETSI GS QKD 015 compatibility
 
